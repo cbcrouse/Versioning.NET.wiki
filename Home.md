@@ -32,4 +32,4 @@ Allowing developers to focus on what they do best and lettings operations such a
 
 ## How is Versioning.NET different from other tools?
 
-[GitVersion](https://gitversion.net/) aims to solve versioning for a lot of languages. This means that .NET versioning needs will typically be basic and lack customization and flexibility. Versioning.NET aims to be the tool that brings customization and flexibility to versioning .NET code.
+[GitVersion](https://gitversion.net/) aims to solve versioning for a lot of languages. This means that .NET versioning needs will typically lack customization and flexibility. Versioning.NET aims to be the tool that brings customization and flexibility to versioning .NET code.
