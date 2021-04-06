@@ -21,14 +21,14 @@ This application was once a PowerShell Module. The purpose of translating it int
 
 Versioning.NET is a command line tool used to maintain semantic versions in .NET applications and git tags.
 
---
+---
 
 ## What problem does Versioning.NET solve?
 
 Applications that require manual version updates from developers requires time, explanations, documentation, and are prone to human error.
 Allowing developers to focus on what they do best and lettings operations such as code versioning happen naturally and with confidence will increase your team's velocity and reduce versioning issues.
 
---
+---
 
 ## How is Versioning.NET different from other tools?
 
