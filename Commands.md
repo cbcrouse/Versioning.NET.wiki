@@ -22,7 +22,7 @@ Options:
 
 ## increment-version-with-git
 
-Running this command allows you to modify the version in .csproj files by a specified increment and commits the change to the specified branch. In order for this command to work as intended, it's important that your commits follow the [commit convention](https://github.com/cbcrouse/Versioning.NET/blob/main/docs/commit_message_standards.md).
+Running this command allows you to modify the version in .csproj files by a specified increment and commits the change to the specified branch. In order for this command to work as intended, it's important that your commits follow the [commit convention](https://github.com/cbcrouse/Versioning.NET/blob/main/docs/commit_message_standards.md). For authorization issues, see [configuring remote target](https://github.com/cbcrouse/Versioning.NET/wiki/Configuring-CI-CD#configure-credentials-for-remote-target).
 
 ```bash
 Usage: dotnet-version increment-version-with-git [options]
