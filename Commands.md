@@ -52,7 +52,7 @@ Options:
 
 ## increment-version-with-git-hints
 
-Running this command allows you to modify the version in .csproj files by a determined increment based on git commit message [hints](https://github.com/cbcrouse/Versioning.NET/wiki/Commit-Hints) and commits the change to the specified branch. In order for this command to work as intended, it's important that your commits follow the [commit convention](https://github.com/cbcrouse/Versioning.NET/blob/main/docs/commit_message_standards.md). For authorization issues, see [configuring remote target](https://github.com/cbcrouse/Versioning.NET/wiki/Configuring-CI-CD#configure-credentials-for-remote-target).
+Running this command allows you to modify the version in .csproj files using a determined version increment based on git commit message [hints](https://github.com/cbcrouse/Versioning.NET/wiki/Commit-Hints) and then commits the change to the specified branch. In order for this command to work as intended, it's important that your commits follow the [commit convention](https://github.com/cbcrouse/Versioning.NET/blob/main/docs/commit_message_standards.md). For authorization issues, see [configuring remote target](https://github.com/cbcrouse/Versioning.NET/wiki/Configuring-CI-CD#configure-credentials-for-remote-target).
 
 ```cmd
 Usage: dotnet-version increment-version-with-git-hints [options]
