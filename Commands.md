@@ -46,6 +46,8 @@ Options:
                                               Allowed values are: Unknown, None, Patch, Minor, Major.
   -e|--exit-beta                              Determines whether beta mode should be exited. This will set the version
                                               to 1.0.0 if the version was lower.
+  -tp|--tag-prefix <TAG_PREFIX>               The prefix value to use for the version tag in git. Defaults to 'v'.
+  -ts|--tag-suffix <TAG_SUFFIX>               The suffix value to use for the version tag in git.
   -?|-h|--help                                Show help information.
 ```
 ---
@@ -67,5 +69,7 @@ Options:
   -t|--remote-target <REMOTE_TARGET>        The git remote target. Defaults to 'origin'.
   -b|--branch-name <BRANCH_NAME>            The name of the branch to update.
   -a|--author-email <AUTHOR_EMAIL>          The git commit author's email address.
+  -tp|--tag-prefix <TAG_PREFIX>             The prefix value to use for the version tag in git. Defaults to 'v'.
+  -ts|--tag-suffix <TAG_SUFFIX>             The suffix value to use for the version tag in git.
   -?|-h|--help                              Show help information.
 ```
