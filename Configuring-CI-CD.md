@@ -8,40 +8,49 @@ Adding Versioning.NET to your pipeline is easy! Just follow a few simple steps.
 
 Versioning.NET does not ask for your username and password. Instead, it uses the remote target you specify, allowing you to configure credentials in your remote target url. It is recommended to use access tokens for the credentials and not your username and password since tokens can be revoked without affecting your password.
 
-```yaml
-steps:
-- powershell: |
-   # Write your PowerShell commands here.
-   
-   Write-Output "Updating origin url..."
-   git remote set-url origin "https://cbcrouse:$(GitHubAccessToken)@github.com/cbcrouse/Versioning.NET.git"
-   
-   git checkout $(Build.SourceBranchName)
-  displayName: 'Reset Origin With Credentials'
-```
+#### Install the Versioning.NET Tool
 
----
-
-#### Install Versioning.NET Tool
-
-```yaml
-steps:
-- powershell: 'dotnet tool install --global Versioning.NET'
-  displayName: 'Install Versioning.NET'
-```
-
----
+It's recommended to install a specific version of the tool to avoid your pipeline unexpectedly breaking due to any breaking changes in the tool.
 
 #### Run Command
 
+Run one of the [commands](https://github.com/cbcrouse/Versioning.NET/wiki/Commands) that are supported to automatically version your code!
+
+---
+
+### Sample GitHub Action
+
 ```yaml
-steps:
-- powershell: |
-   # Write your PowerShell commands here.
-   
-   dotnet-version increment-version-with-git -g "$(Build.SourcesDirectory)" -a "devops@versioning.net" -b "$(Build.SourceBranchName)"
-   
-  displayName: 'Run command'
+name: Versioning.NET - Auto Version
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths: [ "src/**", "tst/**" ]
+
+jobs:
+  increment-version:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 0
+  
+    - name: Reset Origin with Credentials
+      run: |
+        git remote set-url origin "https://cbcrouse:${{ secrets.GITHUBACCESSTOKEN }}@github.com/cbcrouse/Versioning.NET.git"
+        git checkout ${{ github.ref_name }}
+
+    - name: Install Versioning.NET
+      run: |
+        dotnet tool install --global Versioning.NET --version 0.7.3
+
+    - name: Increment Version using Git Hints
+      run: |
+        dotnet-version increment-version-with-git-hints -g "." --branch-name ${{ github.ref_name }} --author-email ${{ secrets.COMMIT_EMAIL }}
 ```
 
 ---
